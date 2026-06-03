@@ -1,29 +1,29 @@
 # iPhone Mockup Studio
 
-A small browser-based iPhone 12 mockup tool for placing screenshots into a 3D iPhone frame and exporting transparent PNG images.
+一款在瀏覽器中執行的 iPhone 12 樣機工具，可將螢幕截圖放進 3D iPhone 外框，並匯出去背的透明 PNG 圖片。
 
-## Features
+## 功能特色
 
-- Upload a screenshot locally
-- Rotate the iPhone mockup in 3D
-- Use preset angles
-- Export a transparent PNG
-- Runs fully in the browser
+- 在本機上傳螢幕截圖
+- 3D 旋轉 iPhone 樣機
+- 套用預設角度
+- 匯出透明背景 PNG
+- 完全在瀏覽器中執行
 
-## Usage
+## 使用方式
 
-Open `index.html` in a browser, or run a local static server:
+直接用瀏覽器開啟 `index.html`，或啟動一個本機靜態伺服器：
 
 ```bash
 python3 -m http.server 5173
 ```
 
-Then visit:
+接著開啟：
 
 ```text
 http://127.0.0.1:5173
 ```
 
-## Privacy
+## 隱私
 
-Uploaded screenshots stay in the browser and are not sent to any server.
+上傳的截圖只留在瀏覽器本機，不會傳送到任何伺服器。
