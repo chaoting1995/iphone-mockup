@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>iPhone 12 Mockup Studio</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 左側控制面板 -->
+    <aside class="panel">
+      <h1>iPhone&nbsp;12<br /><span>Mockup Studio</span></h1>
+
+      <section class="group">
+        <h2>1 · 螢幕截圖</h2>
+        <label class="filebtn">
+          上傳截圖
+          <input type="file" id="upload" accept="image/*" hidden />
+        </label>
+        <p class="hint">建議比例 9:19.5（1170×2532）。任意尺寸都會自動置中裁切貼合螢幕。</p>
+        <div class="thumb" id="thumb"><span>尚未上傳</span></div>
+      </section>
+
+      <section class="group">
+        <h2>2 · 3D 旋轉角度</h2>
+
+        <div class="slider">
+          <div class="slabel"><span>左右 (Yaw)</span><b id="vYaw">0°</b></div>
+          <input type="range" id="yaw" min="-60" max="60" value="0" step="1" />
+        </div>
+        <div class="slider">
+          <div class="slabel"><span>上下 (Pitch)</span><b id="vPitch">0°</b></div>
+          <input type="range" id="pitch" min="-45" max="45" value="0" step="1" />
+        </div>
+        <div class="slider">
+          <div class="slabel"><span>傾斜 (Roll)</span><b id="vRoll">0°</b></div>
+          <input type="range" id="roll" min="-45" max="45" value="0" step="1" />
+        </div>
+        <div class="slider">
+          <div class="slabel"><span>縮放 (Zoom)</span><b id="vZoom">100%</b></div>
+          <input type="range" id="zoom" min="50" max="160" value="100" step="1" />
+        </div>
+
+        <div class="presets">
+          <button data-preset="front">正面</button>
+          <button data-preset="left">左 3/4</button>
+          <button data-preset="right">右 3/4</button>
+          <button data-preset="hero">英雄</button>
+          <button data-preset="reset" class="ghost">重設</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>3 · 匯出</h2>
+        <div class="slider">
+          <div class="slabel"><span>輸出解析度</span><b id="vScale">2×</b></div>
+          <input type="range" id="scale" min="1" max="4" value="2" step="1" />
+        </div>
+        <label class="check">
+          <input type="checkbox" id="shadow" checked /> 加投影（透明 PNG 仍保留陰影）
+        </label>
+        <button class="primary" id="download">下載透明 PNG</button>
+        <p class="hint">背景透明，連同目前的 3D 旋轉角度一起匯出（所見即所得）。</p>
+      </section>
+
+      <footer>本機離線運作 · 截圖不會上傳到任何伺服器</footer>
+    </aside>
+
+    <!-- 右側預覽舞台 -->
+    <main class="stage" id="stage">
+      <canvas id="scene"></canvas>
+      <div class="drag-hint" id="dragHint">拖曳畫面可自由旋轉</div>
+    </main>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
